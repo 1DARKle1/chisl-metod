@@ -8,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
+SHOTS = HERE / "screenshots"
 N_VALUES = (50_000, 200_000, 800_000)
 REPEAT = 5
 
@@ -63,7 +64,8 @@ def main():
     ax2.grid(True, axis="y", alpha=0.3)
     ax2.legend()
     fig.tight_layout()
-    out = HERE / "hw2_squares.png"
+    SHOTS.mkdir(exist_ok=True)
+    out = SHOTS / "hw2_squares.png"
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"график {out}")
