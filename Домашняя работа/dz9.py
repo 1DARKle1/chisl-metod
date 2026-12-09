@@ -6,9 +6,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import mpmath
-
-mpmath.mp.dps = 50
 
 HERE = Path(__file__).resolve().parent
 SHOTS = HERE / "Изображения"
