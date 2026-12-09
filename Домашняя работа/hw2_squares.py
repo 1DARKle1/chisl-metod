@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
-SHOTS = HERE / "screenshots"
+SHOTS = HERE / "Изображения"
 N_VALUES = (50_000, 200_000, 800_000)
 REPEAT = 5
 

@@ -13,7 +13,7 @@ import numpy as np
 mpmath.mp.dps = 50
 EPS = float(np.finfo(np.float64).eps)
 HERE = Path(__file__).resolve().parent
-FIG = HERE / "screenshots"
+FIG = HERE / "Изображения"
 FIG.mkdir(exist_ok=True)
 plt.rcParams["font.family"] = "DejaVu Sans"
 
