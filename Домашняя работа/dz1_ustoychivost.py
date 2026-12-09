@@ -1,8 +1,3 @@
-# Домашнее задание: устойчивость алгоритма и корректная постановка эксперимента.
-# Запуск: python dz1_ustoychivost.py
-# Нужны numpy, mpmath, matplotlib. Эталон везде считается в mpmath с 50 знаками.
-# Рядом со скриптом появятся dz1_vyvod.txt и графики в папке dz1_risunki.
-
 import math
 import random
 import sys
@@ -109,13 +104,13 @@ def task1():
     x2 = 1.001
     x3 = 1.000001
     x4 = math.pi / 2
-    # f = sqrt(x), f' = 1/(2 sqrt(x)) => cond = 1/2
+
     c1 = abs(x1 * (1 / (2 * math.sqrt(x1))) / math.sqrt(x1))
-    # f = ln x, f' = 1/x => cond = 1/|ln x|
+
     c2 = abs(1 / math.log(x2))
-    # f = x - 1, f' = 1 => cond = |x / (x - 1)|
+
     c3 = abs(x3 / (x3 - 1))
-    # f = sin x, f' = cos x; в точке pi/2 аналитически cond = 0
+    
     c4_num = abs(x4 * math.cos(x4) / math.sin(x4))
     rows = [
         ("sqrt(x), x=1e-8", sci(c1), "хорошо: cond = 1/2"),
@@ -779,7 +774,7 @@ def task15():
 
 
 def solve_from_course(a, b, c):
-    # Фрагмент из microsoft/python-course, 3_Conditional.ipynb: прямая запись формулы.
+
     discriminant = b * b - 4 * a * c
     x1 = (-b + math.sqrt(discriminant)) / (2 * a)
     x2 = (-b - math.sqrt(discriminant)) / (2 * a)
