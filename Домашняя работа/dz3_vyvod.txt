@@ -1,0 +1,142 @@
+dz3 numpy numpy 2.5.3
+
+Задача 1
+shape (3, 4, 5)
+ndim 3
+size 60
+dtype int64
+strides (160, 40, 8)
+C_CONTIGUOUS True
+strides (160, 40, 8): шаг по оси 0 в байтах 160 (4*5*8), по оси 1 40 (5*8), по оси 2 8. size=60 потому что 3*4*5 элементов. reshape только меняет вид в памяти.
+
+Задача 2
+a / 2 [0.5 1.  1.5 2. ]
+a // 2 [0 1 1 2]
+a / 2.0 [0.5 1.  1.5 2. ]
+a после деления [1 2 3 4]
+a.dtype int64
+(a / 2).dtype float64
+(a // 2).dtype int64
+b + 127 [-128 -127 -126] dtype int8
+a / 2 создает новый float массив, исходный a не трогается. b + 127 в int8 переполняется по модулю 256 без ошибки, NumPy молча режет биты.
+
+Задача 3
+float32 err repr 1.4901161138336505e-09
+float32 err fmt 1.49011611383365050187e-09
+float64 err repr 0.0
+float64 err fmt 0.00000000000000000000e+00
+ratio inf
+float32 ошибка примерно в тысячу раз больше. float32 норм для графики и больших объемов, для итераций и накопления лучше float64.
+
+Задача 4
+z64 dtype float64 nbytes 48
+z32 dtype float32 nbytes 24
+o16 dtype int16 nbytes 12
+u8 dtype uint8 nbytes 6
+1000x1000 float64 байт 8000000 float32 байт 4000000 экономия 4000000
+Меньший dtype экономит память в 2 раза для float32, но теряет точность и диапазон.
+
+Задача 5
+shape (4, 6) equal ravel True
+shape (2, 3, 4) equal ravel True
+shape (2, 2, 6) equal ravel True
+shape (24,) equal ravel True
+Пока массив C-contiguous, reshape это view с новыми strides. Копия нужна при reshape неупорядоченных данных или с параметром order, несовместимым с памятью.
+
+Задача 6
+f.base is None True
+r.base is M False
+M после изменений [[  0 888   2   3]
+ [  4   5   6   7]
+ [  8   9  10  11]]
+ravel view меняет M, flatten копия нет. flatten когда нужна изоляция, ravel для скорости.
+
+Задача 7
+v[:, None] shape (5, 1) столбец из вектора
+v[None, :] shape (1, 5) строка из вектора
+squeeze shape (5,) убрали ось длины 1
+transpose shape (3, 2) t [[0 3]
+ [1 4]
+ [2 5]]
+outer sum shape (5, 5) matrix [[0 1 2 3 4]
+ [1 2 3 4 5]
+ [2 3 4 5 6]
+ [3 4 5 6 7]
+ [4 5 6 7 8]]
+Это таблица сумм i+j, broadcasting по двум осям.
+
+Задача 8
+B.base is A False
+A после B[0,1]=999 [[  0   1   2]
+ [999   4   5]]
+T меняет strides, данные те же. Запись в B пишет в память A.
+
+Задача 9
+A@B shape (2, 2) [[10 13]
+ [28 40]]
+A.T@B.T shape (3, 3) [[ 3  9 15]
+ [ 4 14 24]
+ [ 5 19 33]]
+A*A shape (2, 3) [[ 0  1  4]
+ [ 9 16 25]]
+A*B ошибка operands could not be broadcast together with shapes (2,3) (3,2) 
+diag @ x [1 4 9]
+diag * x [[1 0 0]
+ [0 4 0]
+ [0 0 9]]
+* поэлементно, @ матричное. Для диагонали оба совпадают с поэлементным умножением.
+
+Задача 10
+M [[ 0  1  2  3]
+ [ 4  5  6  7]
+ [ 8  9 10 11]]
+sum axis=0 столбцы [12 15 18 21]
+sum axis=1 строки [ 6 22 38]
+mean axis=0 [4. 5. 6. 7.]
+mean axis=1 [1.5 5.5 9.5]
+argmax axis=0 индекс строки в столбце [2 2 2 2]
+argmax axis=1 индекс столбца в строке [3 3 3]
+проверка sum(axis=0) [12 15 18 21] = сумма каждого столбца
+
+Задача 11
+mean axis=0 shape (3,) keepdims shape (1, 3)
+X - mean shapes (5, 3) (5, 3)
+row means [ 3.70074342e-17 -7.40148683e-17 -1.85037171e-17 -3.70074342e-17
+ -1.20274161e-16]
+row std [1. 1. 1. 1. 1.]
+keepdims оставляет ось длиной 1, чтобы broadcasting вычитал среднее по каждой строке, а не сжимал форму.
+
+Задача 12
+a после b view [  0   1 999   3   4   5   6   7   8   9]
+a после c copy [  0   1 999   3   4   5   6   7   8   9]
+Срез view портит исходник, copy безопасен. View экономит память на больших данных.
+
+Задача 13
+a>0 count 9
+(-1,1) count 15
+fancy [ 0.12573022  0.36159505 -0.62327446 -0.73226735]
+|a|>2 count 1
+after zero neg [0.12573022 0.         0.64042265 0.10490012 0.         0.36159505
+ 1.30400005 0.94708096 0.         0.         0.         0.04132598
+ 0.         0.         0.         0.         0.         0.
+ 0.41163054 1.04251337]
+bad mask error TypeError ufunc 'bitwise_and' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+Нужны скобки: сначала маски, потом &, иначе сравниваются массивы и число.
+
+Задача 14
+col means [0.00000000e+00 8.88178420e-18 5.86336535e-18]
+col std [1. 1. 1.]
+D shape (100, 100)
+diag max 0.0
+sym max 0.0
+
+Задача 15
+1 shape (30, 4) dtype float64 size 120
+2 outliers count 1
+3 fixed outlier cell 20.169834839931493
+4 transpose equal True
+5 ravel reshape equal True
+6 mean [19.56359574 19.65209383 20.16983484 19.99414514] std [1.52880621 1.60600729 1.50580872 1.30311065]
+7 norm mean [ 4.08562073e-15  5.35220016e-15 -2.22044605e-15 -3.83397018e-15] std [1. 1. 1. 1.]
+copy понадобился при замене выбросов и nan. broadcasting в шагах 7 и 14. Ошибка формы была бы без keepdims при нормировке строк. reshape требует size 120.
+
